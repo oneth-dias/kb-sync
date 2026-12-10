@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KB Sync for Freshservice · documentation</title>
+<meta name="description" content="Publish Confluence pages to your Freshservice knowledge base, with nested folders, images, tables and formatting, and keep them in sync automatically.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html">KB Sync</a>
+  <nav><a href="index.html">Overview</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="troubleshooting.html">Troubleshooting</a><a href="release-notes.html">Release notes</a><a href="freshdesk.html">Freshdesk</a><a href="freshservice.html" aria-current="page">Freshservice</a><a href="index.html#support">Support</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>KB Sync for Freshservice</h1>
+  <p class="lede">Write your solution articles in Confluence. KB Sync publishes them to your Freshservice knowledge base and keeps them up to date. Every edit reaches Freshservice within seconds.</p>
+  <p>KB Sync for Freshservice works like <a href="index.html">KB Sync for Zendesk</a> and <a href="freshdesk.html">KB Sync for Freshdesk</a>: the same page trees, formatting and limits. This page covers what's specific to Freshservice.</p>
+
+  <h2 id="setup">Set up (5 minutes)</h2>
+  <p>You need to be a Confluence site admin, and have a Freshservice API key of an admin, or of an agent who can publish solution articles.</p>
+  <ol>
+    <li>Install <strong>KB Sync for Freshservice</strong> from the Atlassian Marketplace.</li>
+    <li>Open its settings: <a href="https://admin.atlassian.com">admin.atlassian.com</a> &gt; <strong>Apps</strong> &gt; <strong>Sites</strong> &gt; your site &gt; <strong>Connected apps</strong> &gt; <strong>KB Sync for Freshservice</strong> &gt; <strong>⋯</strong> &gt; <strong>Configure</strong>.</li>
+    <li>Get your API key: in Freshservice, click your <strong>profile picture</strong> (top right) &gt; <strong>Profile settings</strong> &gt; <strong>Show API Key</strong>.</li>
+    <li>On the settings page, enter your Freshservice address (the <code>acme</code> in <code>acme.freshservice.com</code>) and paste the API key. Click <strong>Connect Freshservice</strong>. KB Sync checks the key against your knowledge base straight away.</li>
+    <li>Under <strong>Add a page tree</strong>, paste a link to a Confluence page or folder, choose the options, and click <strong>Add and sync</strong>.</li>
+  </ol>
+  <p class="note"><strong>API key disabled?</strong> New Freshservice accounts often have API keys turned off. An admin turns it on under <strong>Admin</strong> &gt; <strong>Agents</strong> &gt; (the agent) &gt; <strong>Permissions</strong> &gt; <strong>API key</strong>. Then go back to Profile settings and click Show API Key.</p>
+  <p class="note">The API key is kept in Atlassian's encrypted storage, is never shown again, and is only used for Freshservice's solutions API. <strong>Disconnect</strong> deletes it. You can also reset the key in Freshservice at any time; then connect again with the new key.</p>
+
+  <h2 id="mapping">How Confluence maps to Freshservice</h2>
+  <table>
+    <tr><th>Confluence</th><th>Freshservice</th></tr>
+    <tr><td>The page or folder you sync</td><td>A solution category (new, or one you choose)</td></tr>
+    <tr><td>Folders, and pages with children</td><td>Nested folders that mirror your page tree, on Pro and Enterprise (up to 10 levels). On other plans, folders named by their path, like <em>Admin › Billing</em></td></tr>
+    <tr><td>Pages</td><td>Solution articles, as drafts or published</td></tr>
+    <tr><td>Images</td><td>Uploaded to Freshservice and shown in the article, also to portal visitors who aren't signed in</td></tr>
+    <tr><td>Tables</td><td>Tables with borders, padding and header shading, in any portal theme</td></tr>
+    <tr><td>Code blocks, expand sections, lists inside tables</td><td>Kept as they are in Confluence</td></tr>
+    <tr><td>Info, note, warning and panel macros, status labels</td><td>Styled boxes and labels</td></tr>
+    <tr><td>Includes and excerpts</td><td>The included content, updated when the source page changes</td></tr>
+    <tr><td>Links between synced pages</td><td>Links between the matching articles</td></tr>
+    <tr><td>Page moved within the tree</td><td>Article moved to the matching folder</td></tr>
+    <tr><td>Deleted page, or moved out of the tree</td><td>Article unpublished (set back to draft), never deleted</td></tr>
+  </table>
+
+  <h2 id="details">Good to know</h2>
+  <ul>
+    <li><strong>Who can see the articles</strong> is set per folder in Freshservice: <em>Everyone</em>, <em>Signed-in users</em> or <em>Agents only</em>. KB Sync applies your choice to every folder it manages.</li>
+    <li><strong>Article order:</strong> Freshservice's API doesn't let apps set the order of articles or folders, so Freshservice's own ordering is used.</li>
+    <li><strong>Drafts or published:</strong> choose per page tree. With <em>Publish straight away</em>, every edit goes live. You can switch later; the next sync applies it to every article.</li>
+    <li><strong>Any language:</strong> emoji and non-Latin scripts are kept exactly.</li>
+    <li><strong>One knowledge base:</strong> the app publishes to the Freshservice account you connect.</li>
+  </ul>
+
+  <h2 id="troubleshooting">Troubleshooting</h2>
+  <table>
+    <tr><th>You see</th><th>Do this</th></tr>
+    <tr><td>"Freshservice didn't accept that API key"</td><td>Copy the key again from <strong>Profile settings</strong> &gt; <strong>Show API Key</strong>, with no spaces. If the key is disabled, an admin turns it on (see <a href="#setup">Set up</a>). If you reset the key in Freshservice, the old one stops working.</td></tr>
+    <tr><td>"That API key's agent can't manage solutions"</td><td>Use the key of a Freshservice admin, or of an agent whose role can publish solution articles.</td></tr>
+    <tr><td>"KB Sync can't reach … .freshservice.com"</td><td>Enter the address Freshservice gave your account (<code>acme.freshservice.com</code>), even if your portal uses a custom domain.</td></tr>
+    <tr><td>Folders aren't nested</td><td>Nested folders need Freshservice Pro or Enterprise. On other plans KB Sync names folders by their path instead. Page trees you add after upgrading get nested folders; for an existing tree, email us and we'll help you switch it.</td></tr>
+    <tr><td>Syncing a large tree is slow</td><td>Freshservice limits API calls per minute by plan. KB Sync waits and continues automatically.</td></tr>
+    <tr><td>An edit isn't visible in the portal</td><td>Check the tree is set to <em>Publish straight away</em>. In drafts mode, publish the article in Freshservice.</td></tr>
+  </table>
+  <p>For everything else, see the <a href="faq.html">FAQ</a> and <a href="troubleshooting.html">troubleshooting</a> pages; they apply to every version.</p>
+
+  <h2 id="support">Support</h2>
+  <p>Email <a href="mailto:oneth@workwithfd.com">oneth@workwithfd.com</a>. We reply within one business day (Monday to Friday, 9:00–17:00 Sri Lanka time, GMT+5:30), and we're happy to set things up with you on a <a href="https://www.workwithfd.com/book/">short call</a>. Please don't send your API key, passwords or page content.</p>
+</main>
+<footer><div class="wrap">© 2026 <a href="https://www.workwithfd.com/">F &amp; D Consulting</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:oneth@workwithfd.com">oneth@workwithfd.com</a></div></footer>
+</body>
+</html>
