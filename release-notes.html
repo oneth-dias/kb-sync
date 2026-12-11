@@ -10,7 +10,7 @@
 <body>
 <header><div class="wrap">
   <a class="brand" href="index.html">KB Sync</a>
-  <nav><a href="index.html">Overview</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="troubleshooting.html">Troubleshooting</a><a href="release-notes.html" aria-current="page">Release notes</a><a href="freshdesk.html">Freshdesk</a><a href="freshservice.html">Freshservice</a><a href="index.html#support">Support</a></nav>
+  <nav><a href="index.html">Overview</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="troubleshooting.html">Troubleshooting</a><a href="release-notes.html" aria-current="page">Release notes</a><a href="freshdesk.html">Freshdesk</a><a href="freshservice.html">Freshservice</a><a href="switching.html">Switching</a><a href="index.html#support">Support</a></nav>
 </div></header>
 <main class="wrap">
 <h1>Release notes</h1>
@@ -18,6 +18,10 @@
 
   <h2 id="2026-12">December 2026</h2>
   <ul>
+    <li>All apps: <strong>switch from another sync app without duplicates.</strong> When you add a page tree to an existing category, tick <em>Reuse the articles already in this category</em>: KB Sync takes over articles and folders with matching titles, keeps their links, and never unpublishes a live article. See <a href="switching.html">Switching to KB Sync</a>.</li>
+    <li>All apps: tables now have borders, padding and shaded header rows in any help center theme.</li>
+    <li>New: <a href="freshservice.html">KB Sync for Freshservice</a>, with nested folders on Pro and Enterprise.</li>
+    <li>Security: a third-party library used for converting pages was updated to its patched version.</li>
     <li>Both apps: shared content stays current. When a page pulled in with the Include Page or Excerpt Include macro changes, every article that includes it is updated on the next sync, even if the article's own page wasn't edited.</li>
     <li>Both apps: articles deleted or archived by hand in the help center are recreated, blank pages no longer stop a sync, and error messages explain what to fix.</li>
   </ul>

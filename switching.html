@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Switch to KB Sync from another Confluence sync app (no duplicate articles)</title>
+<meta name="description" content="Move from another Confluence-to-Zendesk, Freshdesk or Freshservice sync app (such as Kolibri's) to KB Sync without duplicate articles or broken links. KB Sync reuses the articles you already have.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html">KB Sync</a>
+  <nav><a href="index.html">Overview</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="troubleshooting.html">Troubleshooting</a><a href="release-notes.html">Release notes</a><a href="freshdesk.html">Freshdesk</a><a href="freshservice.html">Freshservice</a><a href="switching.html" aria-current="page">Switching</a><a href="index.html#support">Support</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Switching to KB Sync from another sync app</h1>
+  <p class="lede">Already publishing Confluence pages to Zendesk, Freshdesk or Freshservice with another app, such as Kolibri's Confluence sync apps? KB Sync takes over the articles you already have. Nothing is duplicated, and article links your customers have bookmarked keep working.</p>
+
+  <h2 id="how">How it works</h2>
+  <p>When you add a page tree and choose the category your articles are already in, tick <strong>Reuse the articles already in this category</strong>. On its first sync, KB Sync:</p>
+  <ul>
+    <li><strong>Matches articles by title.</strong> An existing article whose title matches a Confluence page is taken over and updated in place. Its ID and URL stay the same, so links keep working.</li>
+    <li><strong>Reuses folders and sections</strong> with the same name, instead of creating a second copy.</li>
+    <li><strong>Moves</strong> a reused article into the folder or section that matches your page tree, if it was somewhere else.</li>
+    <li><strong>Leaves everything else alone.</strong> Articles with no matching page aren't changed, moved or deleted.</li>
+    <li><strong>Never unpublishes a live article.</strong> Even with <em>Create as drafts</em> selected, a reused article that is published stays published.</li>
+  </ul>
+  <p>From then on, KB Sync manages those articles like any other: every published edit in Confluence reaches your help center within seconds.</p>
+
+  <h2 id="steps">Switch in five steps</h2>
+  <ol>
+    <li><strong>Stop the old app first.</strong> Pause or uninstall your current sync app, so two apps don't update the same articles.</li>
+    <li>Install KB Sync for <a href="install.html">Zendesk</a>, <a href="freshdesk.html">Freshdesk</a> or <a href="freshservice.html">Freshservice</a> (free trial, free for up to 10 users), and connect your help desk.</li>
+    <li>Under <strong>Add a page tree</strong>, paste the link to the same Confluence page or folder you synced before.</li>
+    <li>Choose the <strong>existing category</strong> your articles are in, and tick <strong>Reuse the articles already in this category</strong>.</li>
+    <li>Click <strong>Add and sync</strong>. When it finishes, check the category: the article count should be the same as before, plus any pages the old app hadn't published.</li>
+  </ol>
+  <p class="note">Tip: if you renamed articles in the help center after the old app published them, rename them back to match the Confluence page titles before the first sync, or KB Sync will create a new article for that page.</p>
+
+  <h2 id="why">What you get after switching</h2>
+  <table>
+    <tr><th>Feature</th><th>KB Sync</th></tr>
+    <tr><td>Page trees as folders</td><td>Nested folders and sections where your plan allows them (Zendesk Guide Enterprise, Freshdesk and Freshservice Pro and Enterprise), otherwise folders named by their path</td></tr>
+    <tr><td>Formatting</td><td>Tables with borders and header rows, info and warning panels, status labels, code blocks, expands, includes and line breaks</td></tr>
+    <tr><td>Images</td><td>Uploaded to your help center and shown to every visitor</td></tr>
+    <tr><td>Speed</td><td>Published edits arrive within seconds, plus an hourly check for anything missed</td></tr>
+    <tr><td>Safety</td><td>Pages removed from Confluence are unpublished, never deleted</td></tr>
+    <tr><td>Help</td><td>Replies within one business day, and a free 15-minute setup call</td></tr>
+  </table>
+
+  <h2 id="support">Want a hand?</h2>
+  <p>Email <a href="mailto:oneth@workwithfd.com">oneth@workwithfd.com</a> or <a href="https://www.workwithfd.com/book/">book a short call</a>, and we'll switch you over together. Please don't send API keys or passwords.</p>
+</main>
+<footer><div class="wrap">© 2026 <a href="https://www.workwithfd.com/">F &amp; D Consulting</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:oneth@workwithfd.com">oneth@workwithfd.com</a></div></footer>
+</body>
+</html>
